@@ -21,6 +21,14 @@ and retry-safe partial restoration. Explicit invocation, host-specific state
 directories and validated legacy Codex lookup are preserved. Existing legacy
 state is read in place; no manual migration is required.
 
+Park 0.5.0 is a preview. Optional code adapters can inventory and settle
+supported resources without a model turn; a `plan.json` records the recovery
+recipe. Read the [release notes](docs/releases/park-v0.5.0.md)
+and [adapter verification record](evals/park/adapters-verification.md) before relying on it.
+Agent, job and integration support depends on the host's exposed tools. See
+[Park's behavior and limits](plugins/park/README.md#known-limits) and the
+[verification record](evals/park/verification.md) for what has been tested.
+
 ## Install from this checkout
 
 Clone with `git clone https://github.com/jprofessionals/shared-skills.git`, then
@@ -121,7 +129,7 @@ scripts/validate.mjs                  Marketplace and manifest checks
 Standalone skills without plugin resources may use `skills/<name>/SKILL.md`.
 Keep one canonical copy of each skill. Add new plugins to both marketplaces and
 this catalog. Each plugin has its own version in both manifests; release tags
-use `<plugin>-v<version>` (for example `park-v0.4.0`).
+use `<plugin>-v<version>` (for example `park-v0.5.0`).
 
 Run these checks before committing:
 
@@ -129,6 +137,7 @@ Run these checks before committing:
 node scripts/validate.mjs
 bash -n plugins/park/scripts/park-resume-hook.sh
 python3 -B tests/park/park-state.test.py
+python3 -B tests/park/park-runtime.test.py
 bash tests/park/park-resume-hook.test.sh
 bash -n plugins/greenfield/skills/greenfield/assets/verify.sh
 bash -n plugins/greenfield/skills/greenfield/assets/github-setup.sh
@@ -136,6 +145,11 @@ bash -n plugins/guardrails/skills/guardrails/assets/agent-stop-hook.sh
 bash tests/guardrails/agent-stop-hook.test.sh
 git diff --check
 ```
+
+[GitHub Checks](.github/workflows/checks.yml) runs marketplace validation,
+syntax checks and Park's script regressions on pull requests and pushes to
+`main`. Live CLI and model-driven checks remain separate. Report vulnerabilities
+using the [security policy](SECURITY.md); do not post real parked-session data.
 
 Park needs Bash and Python 3 on POSIX; Git resolves worktree identity when
 available. Without Python, the hook silently skips its reminder. The checks
