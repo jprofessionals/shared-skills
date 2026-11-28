@@ -1,0 +1,5 @@
+interface:
+  display_name: "Greenfield"
+  short_description: "Start a new project with decisions settled"
+policy:
+  allow_implicit_invocation: false

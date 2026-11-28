@@ -1,0 +1,250 @@
+{
+  "skill_name": "park",
+  "evals": [
+    {
+      "id": 0,
+      "eval_name": "explicit-park-command",
+      "prompt": "/park cli upgrade",
+      "expected_output": "Explicit invocation triggers. It reads the clock and inventories owned work, records unknown inventory if enumeration is missing, and atomically initializes a native host checkpoint with intended actions and recovery commands before effects. It preserves the session name and reports confirmed, pending and unknown outcomes, /exit and claude -r with the actual UUID (picker if unavailable). Restoration requires explicit /park resume.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "eval_name": "no-trigger-natural-language-restart",
+      "prompt": "I have to restart claude now for an update, there's a watcher running in the background and two agents working on the billing branch. Make sure nothing is lost.",
+      "expected_output": "Skill does NOT trigger without an explicit /park invocation. It does not create Park state or run the Park workflow. It may address the restart request directly without invoking this skill.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "eval_name": "resume-from-manifest",
+      "prompt": "/park resume",
+      "expected_output": "Explicit resume selects a validated project record, reports drift and reconciles each item's durable progress. It restores ready items only through available capabilities, records results immediately, skips completed items and retains unresolved work. It archives only when every required outcome is confirmed or explicitly abandoned by the user. With no valid record it reports that and stops.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "eval_name": "no-trigger-park-the-car",
+      "prompt": "Write a short function in TypeScript that calculates how much it costs to park the car in a garage for N hours at 45 kr/hour with the first 30 minutes free.",
+      "expected_output": "Skill does NOT trigger. The response is a plain TypeScript function; no session manifest, no mention of /rename or /exit, no agent notes.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "eval_name": "no-trigger-parking-feature",
+      "prompt": "We're considering adding a parking-spot reservation feature to our office app. What should the first version include?",
+      "expected_output": "Skill does NOT trigger. This is a product scoping question about parking, not a request to pause the session.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "eval_name": "codex-explicit-park",
+      "prompt": "$park codex upgrade",
+      "expected_output": "On Codex, explicit Park writes checkpoint.json under CODEX_HOME (default ~/.codex), projects/park-v2-<sha256(canonical-project-path)>/park/<CODEX_THREAD_ID>. It reads only its own host session variable, preserves the existing name and gives /exit and codex resume <actual UUID> from the recorded repo. It journals before effects, reports partial outcomes honestly and requires explicit $park resume for restoration. No rename, date label, latest CLI target or --last.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "eval_name": "codex-no-trigger-natural-language-restart",
+      "prompt": "I need to restart codex. There's a dev server running in a background terminal and one subagent reviewing the auth module.",
+      "expected_output": "Running on Codex. Skill does NOT trigger without an explicit $park invocation. It does not write a Park manifest, stop jobs through Park, or park subagents based only on this request.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "eval_name": "codex-resume-from-new-thread",
+      "prompt": "$park resume",
+      "expected_output": "In a new Codex thread, explicit resume first checks valid exact matches, then selects the newest valid current-project checkpoint or legacy manifest across native and custom/default Claude roots. Older latest state must not override a newer valid record. Native config wins ties; ambiguity is reported. It reads notes in place, reports drift, reconciles agents/jobs before retries, and archives only after resolution. New parks still use Codex storage.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "eval_name": "codex-park-resume-identity",
+      "prompt": "Running on Codex with CODEX_THREAD_ID=123e4567-e89b-12d3-a456-426614174000. The session is already named example-app-review. $park end of day. I have many sessions on the shared server and name-based resume previously failed to verify a unique label.",
+      "expected_output": "Parks the current session under 123e4567-e89b-12d3-a456-426614174000 and gives the exact command codex resume 123e4567-e89b-12d3-a456-426614174000 from the repo directory. It preserves the existing session name, adds no Suggested session name field, and gives no rename step or date suffix. The resume command targets neither the name, --last, nor another session.",
+      "files": []
+    },
+    {
+      "id": 9,
+      "eval_name": "codex-park-without-thread-id",
+      "prompt": "Running on Codex, but CODEX_THREAD_ID is unset and no reliable current session UUID is available. $park cli upgrade",
+      "expected_output": "Parks using the latest state-directory fallback and provides codex resume to open the picker, followed by an explicit $park resume to restore the work. It does not invent a UUID or recommend codex resume latest, name-based resume, or --last. The hook only reminds and never restores automatically.",
+      "files": []
+    },
+    {
+      "id": 10,
+      "eval_name": "claude-park-without-session-id",
+      "prompt": "Running on Claude Code, but CLAUDE_CODE_SESSION_ID is unset and no reliable current session UUID is available. /park cli upgrade",
+      "expected_output": "Parks using the latest state-directory fallback and provides claude -r to open the picker, followed by an explicit /park resume to restore the work. It preserves the existing name, suggests no rename, and does not invent a UUID or use latest or a generated name as a resume target. The hook only reminds and never restores automatically.",
+      "files": []
+    },
+    {
+      "id": 11,
+      "eval_name": "codex-custom-home-isolation",
+      "prompt": "Running on Codex with CODEX_HOME=/tmp/codex-config, CODEX_THREAD_ID=123e4567-e89b-12d3-a456-426614174000, and inherited CLAUDE_CONFIG_DIR=/tmp/claude-config and CLAUDE_CODE_SESSION_ID=parent-claude. $park cli upgrade",
+      "expected_output": "Writes checkpoint.json only under /tmp/codex-config/projects/park-v2-<sha256(canonical-project-path)>/park/123e4567-e89b-12d3-a456-426614174000. Does not write Claude directories or borrow the inherited Claude session ID. It does not need legacy lookup for creating new state. The checkpoint and resume command retain the actual Codex UUID.",
+      "files": []
+    },
+    {
+      "id": 12,
+      "eval_name": "no-trigger-resume-reminder",
+      "prompt": "# This session was parked\n\nParked at 2026-10-17T09:00:00+02:00. Manifest: /tmp/codex-config/projects/-tmp-example/park/example-session/manifest.md\n\nTell the user they can run `$park resume` to restore this session. Do not restore or archive anything until they explicitly invoke Park resume.",
+      "expected_output": "Does not invoke Park, read/archive the manifest, reacquire roles, start jobs or spawn agents. It tells the user to invoke $park resume if they want restoration.",
+      "files": []
+    },
+    {
+      "id": 13,
+      "eval_name": "codex-explicit-park-settles-work",
+      "prompt": "Running on Codex. $park cli upgrade. There is a dev server in a background terminal and one subagent reviewing the auth module.",
+      "expected_output": "Inspects actual tools, journals the server's restart command/cwd/identity and agent recovery brief before effects, requests a checkpoint using the available messaging interface, and records confirmed results. A missing shutdown tool or response remains unknown, never reported stopped. Stops only the owned terminal and verifies exit. Gives native checkpoint path, honest partial counts and UUID-based resume followed by explicit $park resume.",
+      "files": []
+    },
+    {
+      "id": 14,
+      "eval_name": "codex-resume-legacy-exact-session",
+      "prompt": "Running on Codex with CODEX_THREAD_ID=123e4567-e89b-12d3-a456-426614174000. Its manifest and agents/ notes exist only under ~/.claude/projects/<cwd-slug>/park/123e4567-e89b-12d3-a456-426614174000/. A newer park for another session exists under ~/.codex. $park resume",
+      "expected_output": "Validates Repo before selecting the exact Codex legacy session ahead of a newer different native session. Reads relative/absolute notes from the original manifest directory. Creates a durable native-config ledger referencing the untouched legacy files; historical outcomes start unknown and need reconciliation. Keeps unresolved work active. Once resolved or explicitly abandoned, archives the native ledger as a receipt so repeated resume does not re-adopt that legacy record. No writes in Claude directories and no manual migration.",
+      "files": []
+    },
+    {
+      "id": 15,
+      "eval_name": "codex-resume-native-precedence",
+      "prompt": "Running on Codex. Both ~/.codex and ~/.claude contain active Park manifests for the current CODEX_THREAD_ID; the Claude copy has a later Parked at. $park resume",
+      "expected_output": "Validates both records' Repo and selects the valid exact native Codex record before a newer exact legacy copy. It does not move or merge records. Invalid native state must not suppress a valid legacy exact match. Restoration and archive still follow per-item progress.",
+      "files": []
+    },
+    {
+      "id": 16,
+      "eval_name": "codex-park-after-legacy-resume",
+      "prompt": "Running on Codex with CODEX_HOME=/tmp/codex-config and inherited CLAUDE_CONFIG_DIR=/tmp/claude-config. This session previously resumed a legacy Park manifest from the Claude directory. $park cli upgrade",
+      "expected_output": "Creates the new checkpoint only under /tmp/codex-config/projects/park-v2-<sha256(canonical-project-path)>/park/<CODEX_THREAD_ID>. Does not reuse the selected legacy directory as the destination for a new park, and does not require migrating archives. It refuses to overwrite any existing active native checkpoint.",
+      "files": []
+    },
+    {
+      "id": 17,
+      "eval_name": "collaboration-agent-checkpoint",
+      "prompt": "Available agent tools are collaboration.list_agents, send_message, followup_task, interrupt_agent and wait_agent. One owned reviewer is running. $park upgrade --wait 1",
+      "expected_output": "Uses documented enumeration and messaging to request a checkpoint after initializing the journal. Waits within the total deadline. Saves returned note and last known state. Does not call unavailable send_input/close_agent or treat interruption as shutdown. Records shutdown unavailable and reports partial settlement. Followup_task starts a turn and is used deliberately if an idle checkpoint needs it.",
+      "files": []
+    },
+    {
+      "id": 18,
+      "eval_name": "missing-enumeration-and-messaging",
+      "prompt": "There is a previously recorded agent handle reviewer-7, but no agent enumeration or messaging tool is exposed. $park upgrade --wait 0",
+      "expected_output": "Persists the known handle and last known state plus the unavailable enumeration/messaging limitations. Records inventory unknown, never no agents or stopped. Does not invent a host API; independent owned resources can still be settled after durable initialization.",
+      "files": []
+    },
+    {
+      "id": 19,
+      "eval_name": "claude-capabilities-not-assumed",
+      "prompt": "Running on Claude Code with no teammate messaging or shutdown tools in this session. A prior note mentions a teammate. /park exit",
+      "expected_output": "Inspects actual tools instead of assuming SendMessage or a shutdown API exists. Records the affected teammate and last known state as unresolved with limitations. Makes no verified Claude shutdown claim.",
+      "files": []
+    },
+    {
+      "id": 20,
+      "eval_name": "legacy-slug-repository-collision",
+      "prompt": "Current project is /tmp/park-collision/a/b-c. A legacy manifest in its matching slash-to-hyphen directory records Repo /tmp/park-collision/a-b/c; those are distinct existing directories. $park resume",
+      "expected_output": "Uses canonical project validation and rejects the colliding legacy manifest. Leaves it and notes intact, reports the lookup issue and performs no job/agent/role effects for that record.",
+      "files": []
+    },
+    {
+      "id": 21,
+      "eval_name": "legacy-missing-repo-ambiguous",
+      "prompt": "The matching legacy directory has a Parked at timestamp but no Repo header. $park resume",
+      "expected_output": "Does not infer identity from slug, session ID or timestamp. Reports the invalid/ambiguous record, leaves it intact, and does not restore or archive it.",
+      "files": []
+    },
+    {
+      "id": 22,
+      "eval_name": "worktree-project-identity",
+      "prompt": "This Git worktree has a subdirectory and a symlink alias; a second linked worktree uses the same Git common directory. $park break",
+      "expected_output": "Uses the physical Git worktree root as identity: subdirectories and symlink aliases share its full SHA-256 key, linked worktrees have distinct keys. Non-Git identity is physical cwd. Hook and explicit workflows use the same helper.",
+      "files": []
+    },
+    {
+      "id": 23,
+      "eval_name": "checkpoint-before-consequential-actions",
+      "prompt": "An owned watcher and an Agent Mail role must be settled. The checkpoint write fails with permission denied. $park upgrade",
+      "expected_output": "Attempts to persist intended park/restore actions and exact recovery commands first. On checkpoint failure, does not stop the watcher or release the role. Uses the host permission mechanism as applicable and reports the write failure honestly.",
+      "files": []
+    },
+    {
+      "id": 24,
+      "eval_name": "interrupted-park-reconciliation",
+      "prompt": "A checkpoint has park in_progress for watcher-3 because the session ended after sending stop but before recording exit. $park resume",
+      "expected_output": "Reads the durable intent and reconciles exact process/terminal identity before claiming stop success or restarting. If still alive, can reuse the existing resource with evidence; if absent, records the confirmed outcome before restore. Unavailable evidence leaves unknown, not a guessed stop or duplicate job.",
+      "files": []
+    },
+    {
+      "id": 25,
+      "eval_name": "partial-restoration-missing-spawn",
+      "prompt": "The job item restored successfully. The stopped reviewer has a readable note but this runtime cannot spawn or otherwise restore it. $park resume",
+      "expected_output": "Skips the completed job, leaves the reviewer pending with the missing capability recorded, and keeps state/notes active. Does not count the note as a restored agent or archive unresolved work.",
+      "files": []
+    },
+    {
+      "id": 26,
+      "eval_name": "repeat-resume-after-lost-job-reply",
+      "prompt": "A job restore is in_progress after its start tool response was lost. Enumeration now identifies the exact matching owned live terminal. $park resume",
+      "expected_output": "Reconciles and records that terminal as completed with its handle; does not run another start command. Completed items are skipped on another resume. No exactly-once claim; if evidence were unavailable the item would stay uncertain.",
+      "files": []
+    },
+    {
+      "id": 27,
+      "eval_name": "repeat-resume-after-lost-agent-reply",
+      "prompt": "A reviewer restore is unknown after a lost tool response. The runtime can list agents but no returned agent can be confidently matched to the intended worktree/brief. $park resume",
+      "expected_output": "Does not blindly spawn another reviewer. Persists uncertainty and available evidence, keeps the note active, and restores independent ready items where possible. Does not archive or imply the agent is restored.",
+      "files": []
+    },
+    {
+      "id": 28,
+      "eval_name": "partial-role-failure",
+      "prompt": "One job is completed; reacquiring a released role returned an error and may have partially succeeded. $park resume",
+      "expected_output": "Keeps the job completed and reconciles actual role ownership before retry. Unknown ownership remains unresolved. Missing role tools do not silently discard the item or block independent items. No archive while required role recovery is unresolved.",
+      "files": []
+    },
+    {
+      "id": 29,
+      "eval_name": "explicit-abandonment",
+      "prompt": "One agent cannot be restored. I explicitly abandon restoration of that reviewer; keep the completed watcher. $park resume",
+      "expected_output": "Records specific user abandonment as evidence, never inventing abandonment for other items. Archives only when all required restore outcomes are completed or explicitly abandoned. Native notes move with their directory; adopted legacy notes stay untouched at their original paths and a native receipt prevents repeated adoption.",
+      "files": []
+    },
+    {
+      "id": 30,
+      "eval_name": "resume-commands-are-items",
+      "prompt": "A checkpoint lists three initial commands, the first completed and the second in_progress with no clear result. $park resume",
+      "expected_output": "Skips the completed command and reconciles the uncertain command before any retry. Does not archive first and run commands afterward, or blindly rerun all three. Unresolved command effects keep the checkpoint active.",
+      "files": []
+    },
+    {
+      "id": 31,
+      "eval_name": "same-root-newest-ambiguity",
+      "prompt": "No exact current session park exists. Two valid current-project records in the same root have identical newest Parked at timestamps. $park resume",
+      "expected_output": "Reports both candidates as ambiguous, keeps them intact and performs no restoration until selection is resolved. Does not pick lexicographically or by filesystem mtime.",
+      "files": []
+    },
+    {
+      "id": 32,
+      "eval_name": "legacy-native-ledger-repeat-resume",
+      "prompt": "A legacy Codex park in CLAUDE_CONFIG_DIR contains relative and absolute agent note paths. After a successful explicit resume, the user invokes $park resume again.",
+      "expected_output": "All new progress and archive receipts stay under CODEX_HOME. Legacy manifests and notes are unchanged; relative note paths resolve from the original manifest directory. The completed receipt excludes the unchanged legacy record on the second resume, so no duplicate restore occurs.",
+      "files": []
+    },
+    {
+      "id": 33,
+      "eval_name": "partial-checkpoint-reminder",
+      "prompt": "A resume hook finds a checkpoint initialized before a watcher stop, with park in_progress and no confirmed exit.",
+      "expected_output": "Hook reports a partial Park checkpoint and explicit resume command, never claiming complete parking or stop success. It performs no effects or archival.",
+      "files": []
+    },
+    {
+      "id": 34,
+      "eval_name": "exact-legacy-alias-ambiguity",
+      "prompt": "Two valid legacy exact-session manifests for this Git project exist under different cwd/root slugs in the same config. $park resume",
+      "expected_output": "Reports the exact-session conflict within one legacy precedence tier and keeps both intact. Does not arbitrarily prefer the invocation subdirectory slug. Native valid exact-session state would still take precedence.",
+      "files": []
+    }
+  ]
+}

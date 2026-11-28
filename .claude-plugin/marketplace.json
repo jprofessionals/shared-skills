@@ -1,0 +1,34 @@
+{
+  "name": "jpro-shared-skills",
+  "owner": {
+    "name": "JProfessionals",
+    "url": "https://github.com/jprofessionals"
+  },
+  "metadata": {
+    "description": "Shared JProfessionals skills and plugins for coding agents.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "park",
+      "source": "./plugins/park",
+      "description": "Explicitly settle a session before exit and restore recorded work on request, with durable checkpoints, capability-based agent handling and recoverable partial outcomes.",
+      "version": "0.4.0",
+      "category": "productivity"
+    },
+    {
+      "name": "greenfield",
+      "source": "./plugins/greenfield",
+      "description": "Start a new JPro project from an idea: one prepared round of owner decisions with defaults, a scaffold with freshly pinned versions, GitHub templates and a human-run setup script, then /guardrails and drafted first issues.",
+      "version": "0.2.1",
+      "category": "productivity"
+    },
+    {
+      "name": "guardrails",
+      "source": "./plugins/guardrails",
+      "description": "Turn a project's rules into checks that fail: scaled to the system profile's Stage, wired into scripts/verify.sh, each proven to bite. Also audits existing repositories. Use only when the user runs /guardrails or $guardrails.",
+      "version": "0.1.1",
+      "category": "productivity"
+    }
+  ]
+}

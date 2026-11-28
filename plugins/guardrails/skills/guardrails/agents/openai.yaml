@@ -1,0 +1,5 @@
+interface:
+  display_name: "Guardrails"
+  short_description: "Rules as checks that fail"
+policy:
+  allow_implicit_invocation: false

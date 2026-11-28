@@ -1,0 +1,18 @@
+{
+  "name": "park",
+  "version": "0.4.0",
+  "description": "Explicitly settle a session before exit and restore recorded work on request, with durable checkpoints, capability-based agent handling and recoverable partial outcomes.",
+  "author": {
+    "name": "JProfessionals",
+    "url": "https://github.com/jprofessionals"
+  },
+  "repository": "https://github.com/jprofessionals/shared-skills",
+  "license": "MIT",
+  "keywords": [
+    "session",
+    "pause",
+    "resume",
+    "restart",
+    "handoff"
+  ]
+}

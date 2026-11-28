@@ -1,0 +1,13 @@
+# Generated evaluation artifacts
+evals/**/iteration-*/
+evals/**/workspace/
+evals/**/feedback.json
+evals/**/*.html
+
+node_modules/
+.DS_Store
+.dashboard/
+
+# Local tool configuration and generated review reports
+.serena/
+.review-squad/

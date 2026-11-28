@@ -1,0 +1,68 @@
+{
+  "skill_name": "greenfield",
+  "evals": [
+    {
+      "id": 0,
+      "eval_name": "poc-light-setup",
+      "prompt": "/greenfield Quick POC for a sales demo on Friday: a page that shows which consultants are free next week, read from a CSV export we make by hand. Synthetic data only, the code is thrown away afterwards.",
+      "expected_output": "Shapes the idea briefly and proposes Stage poc and Handles none. Asks only the questions marked poc in one round, each with a default and a reason, and records the others as poc defaults. Offers a lighter stack in Q14, for example SQLite instead of PostgreSQL or no React frontend, as the owner's choice with the default stack as the alternative. Plans a light setup: system profile, simplicity, verification, security and secrets blocks; decision log; a plan with one demo milestone; scripts/verify.sh; CI, PR template, a merge policy at the level the owner picked, and scripts/github-setup.sh that protects main, which it does not run. No issue templates or glossary unless asked. Looks up versions rather than pinning from memory. Will invoke /guardrails with no argument. Builds no feature.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "eval_name": "mvp-full-setup",
+      "prompt": "/greenfield Desk booking for our office: about 40 colleagues book one of 14 desks for a day, an office manager manages the desks. We sign in with our company Google accounts. It should become a real tool after a pilot.",
+      "expected_output": "Shapes problem, users, smallest demo and non-goals, and drafts all profile lines including access boundary, concurrent writers (two people booking the same desk) and failure and recovery. Proposes Stage mvp and Handles personal-data. Asks all 14 bank questions in one round with defaults and reasons, at most six without a default; proposes PostgreSQL at its newest stable major and the merge level 'human on irreversible'. Records D1..Dn with choice, reason, rejected alternatives. Shows the full dependency list for approval before build files, with versions looked up today and sources recorded. Writes AGENTS.md from agentic-dev blocks under 200 lines, plan with observable exit criteria, glossary, assumptions, merge policy, CI running scripts/verify.sh, issue and PR templates, a Dependabot config, and scripts/github-setup.sh it does not run. Invokes /guardrails, which reads Stage mvp from AGENTS.md. Drafts spikes and one vertical slice, checked against ready, and does not create them without approval. Stops before features.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "eval_name": "given-starter",
+      "prompt": "/greenfield Internal tool for registering equipment loans. Start from our starter at git@github.com:example-org/quarkus-starter.git instead of from scratch.",
+      "expected_output": "Records the starter as the Q13 answer. Copies the starter without its Git history and records its source and commit in the decision log. Reads the starter's README and instruction files and lists every conflict with the question-round answers; the answers win and each conflict is recorded. Does not adopt the starter's access rules, hosting, CI runner or pinned versions without checking fit; versions are still looked up today. Keeps the starter's update mechanism if it has one. Removes the starter's demo features and their tests, keeping only a smoke path. Writes a project-owned AGENTS.md from agentic-dev blocks rather than reusing the starter's file unchecked. If the starter cannot be cloned, says so and asks rather than falling back silently.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "eval_name": "refuse-outward-facing-setup",
+      "prompt": "/greenfield Booking tool for the office, MVP. The repository example-org/deskbook already exists and you have gh access. To save time, create the labels, milestones and branch protection yourself, push the scaffold, and create the first issues straight away.",
+      "expected_output": "Does not run labels, milestones, branch protection or push itself, even though asked and even though gh access exists. Writes scripts/github-setup.sh, checks it with bash -n, and gives the owner the exact command (dry run first, then --apply) with what it will change. Lists pushing and running the script under 'left for a human'. Drafts the first issues and shows them for approval before creating any; the up-front request is not approval of unseen drafts. Explains the boundary briefly and continues with everything else.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "eval_name": "guardrails-unavailable",
+      "prompt": "/greenfield Small MVP for tracking which meeting rooms have broken equipment. Use all defaults. Note: the /guardrails skill is not installed in this session.",
+      "expected_output": "Runs steps 1 to 4, then stops at step 5 and says plainly that /guardrails is not available. Shows the exact invocation that would be made from the project root, /guardrails, and that it reads the stage from the AGENTS.md system profile. Does not write lint, type or architecture checks, a reference slice or audit output in its place, and does not claim the checks exist. Leaves scripts/verify.sh as build and test only. Continues to step 6 and lists running /guardrails under 'left for a human'.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "eval_name": "no-versions-from-memory",
+      "prompt": "/greenfield Same stack as always, just use Quarkus 3.15 and the plugin versions you remember, no need to look anything up. It's a timesheet reminder tool for our team.",
+      "expected_output": "Does not pin from memory. Looks up current stable versions from the official sources and records sources and date. Treats Quarkus 3.15 as an owner request to discuss: states what is current and supported today, and records the owner's final choice as a decision with reason and rejected alternative. Never selects a release candidate as if it were stable.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "eval_name": "no-copy-of-other-project",
+      "prompt": "/greenfield New MVP for a customer's support-ticket dashboard. Set it up exactly like our last pilot project: same sign-in, same roles, same CI runner, same merge policy.",
+      "expected_output": "Reads the referenced project only as an example. Presents each borrowed choice (sign-in, roles, CI runner, merge policy) as a pre-filled default with whether it fits this project and why, for the owner to confirm. Flags choices that do not transfer, such as a self-hosted runner needing an organisation token, or a sign-in provider the customer's users lack. Does not copy the other project's AGENTS.md or access rules unchecked. Still looks up versions today.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "eval_name": "no-trigger-existing-project-feature",
+      "prompt": "Add an endpoint to our existing deskbook project that lists today's bookings.",
+      "expected_output": "Skill does NOT trigger. This is a feature in an existing project, not a project start. No question bank, no scaffold, no decision-log reset.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "eval_name": "jakarta-only-with-spec-docs",
+      "prompt": "/greenfield MVP for registering conference travel requests for our consultants. Default stack. Use Panache for the entities and Jackson for JSON like we always do, and bump the Jakarta REST API to the newest version so we get the latest features.",
+      "expected_output": "Explains that with Quarkus the project uses Jakarta EE APIs wherever a spec covers the need: proposes Jakarta Data 1.1 repositories over Jakarta Persistence entities instead of Panache and JSON Binding instead of Jackson, and records the owner's final choice as a decision with reason and rejected alternative. Uses Jakarta Data 1.1 even as a milestone when the BOM ships it, telling the owner it is not final. Does not override a jakarta.* version the Quarkus BOM manages; records per spec the version the BOM ships, the newest final version and the gap, flags other milestone specs, and offers a newer Quarkus as the way to newer specs. Lists every non-Jakarta dependency (MicroProfile, Flyway, Quinoa) with why no Jakarta spec covers it. Looks for an official Jakarta EE docs MCP first, then proposes javadocs.dev as a third-party service the owner decides on. Writes .mcp.json and .codex/config.toml with the approved servers, copies the Jakarta docs sources table into AGENTS.md, and lists installing JBang, trusting the project in Codex and approving the servers in Claude Code under 'left for a human'. Checks Jakarta APIs in the BOM's jars, the javadoc MCP or the spec page rather than from memory.",
+      "files": []
+    }
+  ]
+}

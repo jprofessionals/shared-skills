@@ -1,0 +1,17 @@
+{
+  "description": "On Codex session resume, remind the user to explicitly restore a parked session.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${PLUGIN_ROOT}\"/scripts/park-resume-hook.sh codex",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

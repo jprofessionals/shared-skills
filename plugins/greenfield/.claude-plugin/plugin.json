@@ -1,0 +1,18 @@
+{
+  "name": "greenfield",
+  "version": "0.2.1",
+  "description": "Start a new JPro project from an idea: one prepared round of owner decisions with defaults, a scaffold with freshly pinned versions, GitHub templates and a human-run setup script, then /guardrails and drafted first issues.",
+  "author": {
+    "name": "JProfessionals",
+    "url": "https://github.com/jprofessionals"
+  },
+  "repository": "https://github.com/jprofessionals/shared-skills",
+  "license": "MIT",
+  "keywords": [
+    "project-start",
+    "scaffold",
+    "decisions",
+    "agents-md",
+    "quarkus"
+  ]
+}

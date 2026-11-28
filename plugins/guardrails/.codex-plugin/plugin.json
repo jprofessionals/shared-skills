@@ -1,0 +1,24 @@
+{
+  "name": "guardrails",
+  "version": "0.1.1",
+  "description": "Turn a project's rules into checks that fail: scaled to the system profile's Stage, wired into scripts/verify.sh, each proven to bite. Also audits existing repositories. Use only when the user runs /guardrails or $guardrails.",
+  "author": {
+    "name": "JProfessionals",
+    "url": "https://github.com/jprofessionals"
+  },
+  "repository": "https://github.com/jprofessionals/shared-skills",
+  "license": "MIT",
+  "keywords": [
+    "verification",
+    "lint",
+    "ci",
+    "checks",
+    "audit"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Guardrails",
+    "shortDescription": "Rules as checks that fail",
+    "category": "Productivity"
+  }
+}

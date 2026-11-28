@@ -1,0 +1,44 @@
+{
+  "name": "jpro-shared-skills",
+  "interface": {
+    "displayName": "JPro Shared Skills"
+  },
+  "plugins": [
+    {
+      "name": "park",
+      "source": {
+        "source": "local",
+        "path": "./plugins/park"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "greenfield",
+      "source": {
+        "source": "local",
+        "path": "./plugins/greenfield"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "guardrails",
+      "source": {
+        "source": "local",
+        "path": "./plugins/guardrails"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

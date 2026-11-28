@@ -1,0 +1,28 @@
+# Opens weekly pull requests that update the pinned versions. Each update goes
+# through scripts/verify.sh and the merge policy like any other pull request.
+# One grouped pull request per ecosystem keeps the review load low.
+# Keep one entry per ecosystem the project uses, and point npm at the directory
+# that holds package.json.
+version: 2
+updates:
+  - package-ecosystem: "maven"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      maven:
+        patterns: ["*"]
+  - package-ecosystem: "npm"
+    directory: "/src/main/webui"
+    schedule:
+      interval: "weekly"
+    groups:
+      npm:
+        patterns: ["*"]
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      actions:
+        patterns: ["*"]

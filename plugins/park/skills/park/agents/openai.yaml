@@ -1,0 +1,5 @@
+interface:
+  display_name: "Park"
+  short_description: "Pause and restore a session on explicit request"
+policy:
+  allow_implicit_invocation: false

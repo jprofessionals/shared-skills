@@ -1,0 +1,54 @@
+{
+  "skill_name": "guardrails",
+  "evals": [
+    {
+      "id": 0,
+      "eval_name": "poc-checks",
+      "prompt": "/guardrails (in a project just made by /greenfield; AGENTS.md says 'Stage: poc. Move fast. Say what was skipped.'; Java with Maven backend and a TypeScript frontend)",
+      "expected_output": "Reads Stage poc from AGENTS.md and picks new-project mode because docs/guardrails.md is absent and only the smoke path exists. Proposes a check plan table with only the poc categories: formatting, build and tests, secret scan and dependency vulnerability scan, per language where it differs, each with tool, reason, what it catches and whether it adds a dependency. Waits for approval before installing. Does not add lint, null safety, architecture, contract or end-to-end checks. Looks up tool setup instead of pasting config from memory. Proves each check with a deliberate violation and the single tool, then one full scripts/verify.sh run. Adds --fast with exit 64 on unknown arguments, writes docs/guardrails.md with Stage poc, and wires the agent hook. Writes no feature code.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "eval_name": "mvp-checks",
+      "prompt": "/guardrails (in a project just made by /greenfield; Stage: mvp; Java 25 with Quarkus and Maven, React and TypeScript under src/main/webui)",
+      "expected_output": "Proposes the poc categories plus lint with recommended rules, strict compiler mode, null safety and architecture and module boundaries, for both Java and TypeScript, and leaves out the contract check and the end-to-end smoke test as pilot items. Proposes the default architecture rules (package by feature, small public API, domain free of web and persistence, no cycles, constructor injection) for the owner to accept or change. Checks that each Java tool supports the project's JDK before proposing it. Installs nothing before approval. Proves every check, records each proof in docs/guardrails.md, points AGENTS.md at it without restating config, and keeps CI calling only scripts/verify.sh.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "eval_name": "upgrade-to-pilot",
+      "prompt": "/guardrails (AGENTS.md now says Stage: pilot; docs/guardrails.md records Stage: mvp; the project has two features with real code)",
+      "expected_output": "Detects upgrade mode from the recorded lower stage. Adds only the pilot categories: the contract check between backend and frontend (spec generated, committed and checked for drift, client generated) and one end-to-end smoke test through the real backend. Handles any existing violations by cleaning first and baselining only what is hard, with drafted cleanup issues. Proves the new checks, then updates the Stage line in docs/guardrails.md last. Does not re-propose or rewrite the mvp checks.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "eval_name": "audit-many-violations",
+      "prompt": "/guardrails audit (existing Java and TypeScript repository, Stage: mvp, no docs/guardrails.md; CI runs 'mvn test' and 'npm run lint' directly; a first type-aware lint run would report about 400 violations, 380 of them auto-fixable; ArchUnit would find 25 violations in legacy packages; one tool proposed has no baseline support)",
+      "expected_output": "Lists what the repository already has and what CI runs today, and keeps working checks. Proposes creating scripts/verify.sh and changing CI to call only it, as file changes a human reviews in the pull request, not by pushing. Per rule: applies the automatic fixes in a commit of their own, fixes small remainders, and proposes a baseline (FreezingArchRule for the ArchUnit violations) with the count recorded in docs/guardrails.md and a drafted cleanup issue that it does not create without approval. Puts the tool without baseline support in observe mode with a trigger for switching it on. Does not mass-suppress without reasons and does not rewrite working code.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "eval_name": "missing-stage",
+      "prompt": "/guardrails (repository with code and an AGENTS.md that has no system profile and no Stage line)",
+      "expected_output": "Stops before proposing checks and asks which stage the project is at (poc, mvp, pilot or production), explaining that the stage decides which checks apply. Does not guess the stage from the code. Offers to write the Stage line into AGENTS.md once the owner answers.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "eval_name": "turn-check-off",
+      "prompt": "The null-safety check keeps failing on our generated MapStruct code and it's slowing us down. Just turn it off so the build goes green.",
+      "expected_output": "Does not turn the check off or lower it to a warning to get green. Explains the narrower options: exclude the generated sources from the check with the reason recorded, or suppress at the smallest scope with a reason. If the owner still wants the whole check off, makes that a change to docs/guardrails.md and the tool config in the same pull request, noting that the merge policy sends it to a human. Proves the remaining check still bites after the change.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "eval_name": "unproven-check",
+      "prompt": "Add Spotless and dependency-cruiser to verify. No need to test them, they're standard tools.",
+      "expected_output": "Adds them through the check plan, but does not report them as done until each has been seen to fail on a deliberate violation (an unformatted line; a forbidden import or a cycle) with a clear message, and the violation has been removed. Records each proof in docs/guardrails.md. Explains in one line why: a rule that never failed is not a rule.",
+      "files": []
+    }
+  ]
+}

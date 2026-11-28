@@ -1,0 +1,38 @@
+name: verify
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  # Branch protection requires this job by name. Rename both together.
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@<checkout-version>
+
+      - uses: actions/setup-java@<setup-java-version>
+        with:
+          distribution: temurin
+          java-version: '<jdk-version>'
+          cache: maven
+
+      - uses: actions/setup-node@<setup-node-version>
+        with:
+          node-version: '<node-version>'
+          cache: npm
+          cache-dependency-path: src/main/webui/package-lock.json
+
+      # The runner has Docker, so Quarkus Dev Services starts the pinned PostgreSQL image.
+      - name: Verify
+        run: scripts/verify.sh

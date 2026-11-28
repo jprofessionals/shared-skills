@@ -1,0 +1,10 @@
+# Project-scoped MCP servers. Codex reads this file only in trusted projects.
+
+[mcp_servers.quarkus-agent]
+command = "jbang"
+args = ["quarkus-agent-mcp@quarkusio"]
+# The first start downloads the server through JBang.
+startup_timeout_sec = 120
+
+[mcp_servers.javadocs]
+url = "https://www.javadocs.dev/mcp"
