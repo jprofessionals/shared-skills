@@ -80,6 +80,7 @@ Claude validation reports empty `contents`; this is not a full skill-body eval.
 Codex has no installed plugin validation command; repository checks cover its
 metadata. Bash/Python/Node syntax, JSON and unique eval IDs/names passed.
 Local Markdown file links, whitespace and actionlint 1.7.12 passed. GitHub CI
-includes the new regressions; hosted CI awaits a push. No installation, commit,
+includes the new regressions. Hosted CI later passed on the pull request and on
+`main` after the merge, on 2026-11-29. No installation, commit,
 push or publication was performed. Gitleaks 8.30.1 found no secrets in an
 export of the publishable files; generated local test artifacts were excluded.

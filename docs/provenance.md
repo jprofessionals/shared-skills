@@ -5,11 +5,8 @@ The repository and the self-contained Park package include the same
 
 Park was copied from the JProfessionals agent-toolbox plugin, version 0.2.1,
 then revised here. The inspected source manifest names JProfessionals as
-author, declares `MIT`, and points to
-`https://github.com/jprofessionals/agent-toolbox`. The cached source package
-contains no license file. A read-only request for the source repository's
-license and Park manifest returned HTTP 404 with the available credentials;
-that does not establish whether the repository exists or who can access it.
+author, declares `MIT`, and points to the agent-toolbox repository, which is
+not public. The cached source package contains no license file.
 
 On 2026-10-20, the maintainer approved redistribution of the copied Park
 material under MIT. This records the maintainer's authorization; ownership

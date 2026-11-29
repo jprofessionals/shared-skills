@@ -27,7 +27,7 @@ These results establish this environment only; macOS and Windows were not run.
 | `claude plugin validate --strict --json plugins/park` | Success; no errors, warnings or advice |
 | Bash syntax, Python in-memory compilation, `node --check scripts/validate.mjs` | Passed |
 | JSON parsing, unique behavioral eval IDs/names, local documentation links, whitespace | Passed |
-| actionlint 1.7.12 on `.github/workflows/checks.yml` | Passed locally; GitHub-hosted execution is pending a push |
+| actionlint 1.7.12 on `.github/workflows/checks.yml` | Passed locally; the workflow later passed on GitHub on 2026-11-29 |
 
 Regression coverage includes the reproduced slash-slug collision, symlink and
 Git worktree normalization, native/legacy precedence and ambiguity, foreign
