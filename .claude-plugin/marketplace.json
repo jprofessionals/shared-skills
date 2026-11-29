@@ -20,7 +20,7 @@
       "name": "greenfield",
       "source": "./plugins/greenfield",
       "description": "Start a new JPro project from an idea: one prepared round of owner decisions with defaults, a scaffold with freshly pinned versions, GitHub templates and a human-run setup script, then /guardrails and drafted first issues.",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "category": "productivity"
     },
     {
