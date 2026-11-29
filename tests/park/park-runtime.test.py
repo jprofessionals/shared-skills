@@ -390,6 +390,27 @@ class RuntimeTests(unittest.TestCase):
             self.assertTrue(r.execute(path, self.runtime, "restore")["complete"])
         start.assert_not_called()
 
+    def test_confirmed_codex_stop_restarts_without_old_thread(self):
+        entry = r.item("terminal:0", "job", "codex", {"thread": "fixture", "itemId": "item",
+                                                      "processId": "process", "command": "sleep 120",
+                                                      "cwd": str(self.cwd)})
+        entry["restart"] = {"argv": [sys.executable, "-c", "import time; time.sleep(120)"],
+                            "cwd": str(self.cwd)}
+        replacement = json.dumps(r.process.identity(self.worker().pid))
+        unloaded = patch.object(self.runtime, "original", side_effect=ValueError("thread not loaded"))
+        # Unconfirmed stop: the old thread must still answer before anything starts.
+        path = self.checkpoint([copy.deepcopy(entry)])
+        with unloaded, patch.object(r.process, "start", return_value=replacement) as start:
+            self.assertFalse(r.execute(path, self.runtime, "restore")["complete"])
+        start.assert_not_called()
+        # Confirmed stop: a restart from a fresh session no longer needs the old thread.
+        r.state.update(path, "park", "terminal:0", "completed", "terminal exit confirmed",
+                       json.loads(path.read_text())["revision"])
+        with unloaded, patch.object(r.process, "start", return_value=replacement) as start:
+            self.assertTrue(r.execute(path, self.runtime, "restore")["complete"])
+            self.assertTrue(r.execute(path, self.runtime, "restore")["complete"])
+        start.assert_called_once()
+
     def test_cli_requires_explicit_execute_and_isolated_imports_work(self):
         result = subprocess.run([sys.executable, "-I", "-B", str(SCRIPT), "resume", "--host", "codex", "--cwd", str(self.cwd)], capture_output=True, text=True)
         self.assertNotEqual(result.returncode, 0)

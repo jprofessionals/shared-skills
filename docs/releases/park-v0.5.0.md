@@ -14,7 +14,9 @@ experimental App Server API and optional Python `websockets (tested: 16.0)`. Exp
 registered Linux processes use boot/start-time/UID identity and pidfd signals.
 Every job requires a restart recipe before stop; command text is never passed
 to a shell automatically. Restored jobs are detached local processes, not new
-Codex terminal handles. A live PID does not establish application readiness.
+Codex terminal handles. A Codex terminal whose stop was confirmed restarts from
+a fresh session even when the old thread is no longer loaded. A live PID does
+not establish application readiness.
 
 Agent checkpoint/lifecycle work still uses exposed host tools; no deterministic
 subagent or Claude terminal adapter is claimed. Missing capabilities, conflicting

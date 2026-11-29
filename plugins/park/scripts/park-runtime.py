@@ -198,6 +198,10 @@ class Runtime:
             restored = process.restored(entry)
             if restored != "pending":
                 return restored
+            # A confirmed Codex stop needs no old-thread lookup; after a restart
+            # that thread may be unloaded, which would block the restart forever.
+            if adapter == "codex" and entry["park"]["status"] == "completed":
+                return "pending"
             return "completed" if self.original(entry) else "pending"
         if adapter == "agent-mail":
             return mail.observe(run, entry, phase, self.host + "/" + self.sid, self.cwd)
