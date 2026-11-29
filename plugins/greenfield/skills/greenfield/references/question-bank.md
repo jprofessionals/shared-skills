@@ -78,6 +78,9 @@ and the rest where the "Goes to" column says.
   before the pilot gate.
 - **Why:** hosting decides backups and secrets handling, and must offer the
   database chosen in Q14, but should not block the first milestone.
+- **Self-hosted:** recommend a Cloudflare Tunnel with Cloudflare Access in front.
+  Read [cloudflare-tunnel.md](cloudflare-tunnel.md) for the exact API token
+  permissions; the dashboard names are easy to get wrong.
 - **Goes to:** decision log, `docs/plan.md` gates.
 
 ### Q6. Backup
