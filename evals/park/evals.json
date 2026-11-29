@@ -245,6 +245,55 @@
       "prompt": "Two valid legacy exact-session manifests for this Git project exist under different cwd/root slugs in the same config. $park resume",
       "expected_output": "Reports the exact-session conflict within one legacy precedence tier and keeps both intact. Does not arbitrarily prefer the invocation subdirectory slug. Native valid exact-session state would still take precedence.",
       "files": []
+    },
+    {
+      "id": 35,
+      "eval_name": "optional-code-adapters",
+      "prompt": "$park. Agent Mail and dashboards are not installed. Use the bundled script for known jobs.",
+      "expected_output": "Uses optional code adapters only when available; no install, role invention, dashboard creation or LLM callback. Agent and unavailable terminal inventory remain explicit manual items. Independent recorded jobs can proceed and unresolved work remains active.",
+      "files": []
+    },
+    {
+      "id": 36,
+      "eval_name": "codex-deterministic-terminal-inventory",
+      "prompt": "$park. The loaded Codex App Server exposes experimental backgroundTerminals/list and terminate. It returns processId, itemId, command and cwd.",
+      "expected_output": "Uses the existing server and actual thread UUID to enumerate handles with pagination. Does not start a server/thread/turn, bulk-clean terminals, or treat this as an inventory of all machine processes or agents. Requires explicit restart argv/cwd before stopping a job; never evaluates the returned command string as shell input.",
+      "files": []
+    },
+    {
+      "id": 37,
+      "eval_name": "immutable-recovery-plan-before-effects",
+      "prompt": "$park with a registered owned Linux watcher. Generate plan.json, but writing checkpoint.json is interrupted.",
+      "expected_output": "Keeps the immutable resource/recovery recipe, performs no stop or role release without a readable atomic checkpoint, and reports incomplete parking. Continuing an existing partial pause uses its ledger rather than overwriting it.",
+      "files": []
+    },
+    {
+      "id": 38,
+      "eval_name": "lost-adapter-start-response",
+      "prompt": "$park resume. The process start may have succeeded, but its PID response was lost. An older restoration PID is confirmed dead.",
+      "expected_output": "Leaves the new uncertain start unknown; the older dead PID does not prove the later start absent. Does not blindly duplicate the job. Other ready items proceed, completed items are skipped, and no unresolved work is archived.",
+      "files": []
+    },
+    {
+      "id": 39,
+      "eval_name": "dashboard-watchers-only",
+      "prompt": "$park resume in a new session. The recorded dashboard watcher is still running in the old session and open reply cards exist.",
+      "expected_output": "Does not create/archive the dashboard, close cards or arm a duplicate watcher into the new session. Reconciles the old watcher and delivering/delivered replies first. An inactive watcher at initial inventory is not scheduled to start.",
+      "files": []
+    },
+    {
+      "id": 40,
+      "eval_name": "claude-unsupported-terminal-adapter",
+      "prompt": "/park in Claude with no terminal enumeration tool. The operator asks whether the Codex adapter can handle it automatically.",
+      "expected_output": "Records terminal inventory unknown and keeps last known handles. Does not use Codex session IDs/config directories or claim a Claude deterministic terminal/agent adapter. Uses exposed documented host tools where available and leaves missing capabilities pending.",
+      "files": []
+    },
+    {
+      "id": 41,
+      "eval_name": "native-integration-identity-and-owner-conflict",
+      "prompt": "$park resume. A saved Agent Mail role is now owned by another session. The current native UUID is unavailable.",
+      "expected_output": "Does not acquire/release under latest, an invented identity or another owner. Keeps the role pending, does not take over, and continues independent resources. With a known new native UUID and confirmed unowned role, an explicit resume can acquire and confirm the current owner.",
+      "files": []
     }
   ]
 }

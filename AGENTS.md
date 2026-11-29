@@ -44,7 +44,8 @@ Report checks performed and any validation that could not be completed.
 Run `node scripts/validate.mjs` for marketplace and plugin consistency. For
 Park, run `bash -n plugins/park/scripts/park-resume-hook.sh` and
 `bash tests/park/park-resume-hook.test.sh` and
-`python3 -B tests/park/park-state.test.py`. Agent behavior scenarios live in
+`python3 -B tests/park/park-state.test.py` and
+`python3 -B tests/park/park-runtime.test.py`. Agent behavior scenarios live in
 `evals/park/evals.json`; shell tests do not execute these scenarios. For
 Greenfield, run `bash -n` on the scripts in
 `plugins/greenfield/skills/greenfield/assets/`; its scenarios live in

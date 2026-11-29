@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Park's local identity, selection and checkpoint helper. Never runs actions."""
 import argparse
+import copy
 from contextlib import contextmanager
 from datetime import datetime, timezone
 import fcntl
@@ -254,13 +255,14 @@ def initialize(host, cwd, sid, plan, legacy=None):
         path = directory / CHECKPOINT
         if path.exists() or (not legacy and (directory / "manifest.md").exists()):
             raise ValueError("existing park must be resumed; refusing to overwrite it")
+        snapshot = copy.deepcopy(plan)
         record = {"schema": 1, "repo": repo, "cwd": str(Path(cwd).resolve()),
                   "session_id": legacy.parent.name if legacy else sid,
                   "host": host, "parked_at": now(), "revision": 0,
                   "context": plan.get("context", ""),
                   "capabilities": plan.get("capabilities", {}),
                   "limitations": plan.get("limitations", []),
-                  "items": plan_items(plan["items"])}
+                  "items": plan_items(copy.deepcopy(plan["items"]))}
         if legacy:
             record["parked_at"] = read_record(legacy, repo)["parked_at"]
             record["legacy_manifest"] = str(legacy.resolve())
@@ -268,6 +270,9 @@ def initialize(host, cwd, sid, plan, legacy=None):
             for item in record["items"]:
                 for phase in ("park", "restore"):
                     item[phase] = {"status": "unknown", "evidence": "legacy record has no action ledger; reconcile before acting"}
+        # Immutable recovery instructions precede the mutable action ledger.
+        # No effects are allowed until the checkpoint has also been read back.
+        atomic_write(directory / "plan.json", snapshot)
         atomic_write(path, record)
     return path
 

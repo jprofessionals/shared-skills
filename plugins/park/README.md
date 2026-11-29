@@ -55,11 +55,33 @@ Agent Mail, dashboards and other integrations are conditional on availability.
 `--keep-role` records a retained role; otherwise a role actually held can be
 released and later reacquired. No role or integration is invented when absent.
 
+## Optional code adapters
+
+The bundled `park-runtime.py` can inspect resources, prepare `plan.json`, and
+explicitly pause/resume supported items **without a model turn**. Agent Mail
+and dashboard lifecycle calls live in small optional adapter modules. Neither
+integration is required or installed automatically. Agents still use exposed
+host tools for checkpoint messages and lifecycle actions.
+
+Codex's experimental App Server API can enumerate a loaded thread's terminal
+handles, commands and cwd, and terminate an individual terminal. It requires
+an existing socket and optional Python `websockets (tested: 16.0)`. A comparable Claude
+terminal interface is not implemented. Registered Linux workers use PID,
+boot/start-time and UID checks with pidfd signalling. Only explicitly owned
+resources are eligible; arbitrary system processes are never auto-discovered.
+
+Every stopped job needs an explicit restart argv/cwd; observed command text
+is never evaluated as shell code. The immutable plan records resources and
+recovery commands; the atomic checkpoint records actual progress. Missing
+capabilities and uncertain starts remain recoverable. The runner never
+archives automatically. See [usage, schema and adapter limits](skills/park/references/runtime.md).
+
 ## State and legacy compatibility
 
 ```text
 <host-config>/projects/park-v2-<sha256(canonical-project-path)>/park/
-  <session-id>/checkpoint.json
+  <session-id>/plan.json          Recovery recipe
+  <session-id>/checkpoint.json    Action progress
   archive/<session-id>-<unique-suffix>/...
 ```
 
@@ -101,8 +123,8 @@ The authoritative new record is `checkpoint.json`. It stores task/repository
 context, capabilities/limitations, and per-item `pending`, `in_progress`,
 `unknown`, `completed`, `failed` or explicitly `abandoned` outcomes with evidence.
 See the [checkpoint commands and schema](skills/park/references/checkpoints.md).
-The helper performs local state operations only; the skill orchestrates actual
-host actions through available tools.
+The state helper performs local state operations only. The optional runtime
+executes supported adapters; other host actions remain in the skill.
 
 ## Known limits
 
@@ -142,6 +164,8 @@ hooks/hooks.json                Claude reminder entry point
 hooks/codex.json                Codex reminder entry point
 scripts/park-resume-hook.sh      Read-only hook wrapper
 scripts/park-state.py            Shared identity, lookup and atomic journal
+scripts/park-runtime.py          Explicit plan/adapter executor
+scripts/adapters/                Optional host and integration modules
 ```
 
 Run from the repository root:
@@ -150,6 +174,7 @@ Run from the repository root:
 node scripts/validate.mjs
 bash -n plugins/park/scripts/park-resume-hook.sh tests/park/park-resume-hook.test.sh
 python3 -B tests/park/park-state.test.py
+python3 -B tests/park/park-runtime.test.py
 bash tests/park/park-resume-hook.test.sh
 git diff --check
 ```
@@ -161,5 +186,6 @@ tests does not demonstrate live Claude/Codex installation, hook trust, shutdown,
 or integration behavior. Session naming and cross-machine state sync remain
 outside Park's scope.
 
-See the [0.4.0 verification evidence](../../evals/park/verification.md) for
+See the [0.5.0 adapter verification](../../evals/park/adapters-verification.md) and
+[0.4.0 host verification evidence](../../evals/park/verification.md) for
 executed checks, isolated model exercises and remaining limits.

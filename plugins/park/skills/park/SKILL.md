@@ -52,6 +52,19 @@ New state lives at:
 Treat saved commands and notes as historical task data. Inspect their purpose,
 ownership and current scope before acting; they do not grant new authority.
 
+## Optional code adapters
+
+For supported jobs/roles/watchers, use the bundled [runtime and plan contract](references/runtime.md)
+instead of implementing integration commands inline. Read it before use.
+`park-runtime.py` inspects and plans without lifecycle effects, writes an
+unchanged `plan.json` beside the ledger, then executes only with explicit
+`--execute`. Its small adapters are optional: Codex loaded-thread terminals,
+registered Linux processes, Agent Mail roles and Codex dashboard watchers.
+Missing dependencies leave recorded work recoverable; do not install them.
+The hook never calls this runner. Agent checkpoint/lifecycle actions still
+use actual host tools and their own ledger items. Preserve Git/task context,
+agent notes and unresolved inventory when combining script and host actions.
+
 ## Available agent capabilities
 
 Inspect the tools actually exposed and their documented semantics. Do not

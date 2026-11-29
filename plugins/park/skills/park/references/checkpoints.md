@@ -40,7 +40,10 @@ python3 -I <helper> init --host <host> --cwd <repo> < plan.json
 ```
 
 `init` prints the checkpoint path. It refuses to overwrite active state.
-Read the resulting JSON before effects. It contains `schema: 1`, canonical
+It also writes the unchanged input as `plan.json` beside the ledger before
+creating the checkpoint. The plan is the recovery recipe; `checkpoint.json`
+is the authoritative progress record. Read the resulting JSON before effects.
+It contains `schema: 1`, canonical
 `repo`, physical `cwd`, original `session_id`, `host`, `parked_at`, revision,
 context, capabilities, limitations and items. Each item has independent `park`
 and `restore` objects containing `status`, `evidence`, and, after updates,
